@@ -18,7 +18,7 @@ import { ConfigModule } from 'src/config/config.module';
                 password: config.get('PASSWORD'),
                 database: config.get('DATABASE'),
                 entities:[
-                    __dirname + 's/../**/*.entity{.ts,.js}',
+                    __dirname + '/../**/*.entity{.ts,.js}',
                 ],
             })
         })

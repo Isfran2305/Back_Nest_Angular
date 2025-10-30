@@ -12,7 +12,7 @@ export const databaseProvider =[
             host:config.get('HOST')|| 'localhost',
             port: +config.get('PORT'),
             username: config.get('USERNAME')||'root',
-            password: config.get('PASSWORD')||'prueba',
+            password: config.get('PASSWORD')||'12345',
             database:config.get('DATABASE'),
             entities:[
                 __dirname + '/../**/*.entity{.ts,.js}',
