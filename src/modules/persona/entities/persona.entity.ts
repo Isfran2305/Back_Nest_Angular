@@ -1,5 +1,5 @@
 import { User } from "../../users/entities/user.entity";
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class Persona{
@@ -12,6 +12,7 @@ export class Persona{
     @Column()
     apellido:string
 
-    @OneToOne (()=>User)
-    user:User
+    @OneToOne (()=>User, (user)=> user.persona, {onDelete:'CASCADE'})
+    @JoinColumn()
+    user:User;
 }
