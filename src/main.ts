@@ -6,7 +6,12 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.enableCors();
+
+  app.useGlobalPipes(new ValidationPipe());
+
   const config = new DocumentBuilder()
+  .addBearerAuth()
   .setTitle('Cat example')
   .setDescription('The cats api description')
   .setVersion('1.0')

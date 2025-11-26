@@ -5,12 +5,12 @@ import { LoginAuthDto } from "./login-auth.dto";
 export class RegisterAuthDto extends PartialType(LoginAuthDto){
     id?: number;
     @IsNotEmpty()
-    name?: string;
+    name: string;
     @IsNotEmpty()
     @IsEmail()
-    email?: string;
+    email: string;
     @IsNotEmpty()
     @MinLength(6)
     @MaxLength(20)
-    password?: string;
+    password: string;
 }
