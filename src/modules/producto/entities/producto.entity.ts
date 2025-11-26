@@ -5,33 +5,33 @@ import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "ty
 
 @Entity('productos')
 
-export class Producto{
+export class Producto {
     @PrimaryGeneratedColumn()
-    id:number;
+    id: number;
 
-    @Column()
-    nombre:String;
+    @Column({ type: 'varchar', length: 250 })
+    nombre: String;
 
-    @Column()
-    precio:number;
+    @Column({ type: 'decimal', precision: 10, scale: 2 })
+    precio: number;
 
-    @Column()
-    stock:number;
+    @Column({ type: 'int' })
+    stock: number;
 
-    @Column()
-    image:string;
+    @Column({ type: 'varchar', length: 250, nullable: true })
+    image: string;
 
 
-    @Column()
+    @Column({ type: 'text', nullable: true })
     descripcion: string;
 
 
-    @Column()
-    estado:boolean;
+    @Column({ type: 'boolean', default: true })
+    estado: boolean;
 
-    @ManyToOne(()=>Categoria, (cat)=>cat.producto)
-    categoria:Categoria;
+    @ManyToOne(() => Categoria, (cat) => cat.producto)
+    categoria: Categoria;
 
-    @OneToMany(()=>PedidoProducto,pedprod=>pedprod.producto)
+    @OneToMany(() => PedidoProducto, pedprod => pedprod.producto)
     pedidoProducto: PedidoProducto[];
 }

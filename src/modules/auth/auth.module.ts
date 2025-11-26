@@ -7,14 +7,14 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../users/entities/user.entity';
 
 @Module({
-  imports:[
+  imports: [
     TypeOrmModule.forFeature([User]),
     JwtModule.register({
-        secret: "MI CODIGO SECRETO",
-        signOptions:{expiresIn: '60'}
+      secret: "MI CODIGO SECRETO",
+      signOptions: { expiresIn: '60m' }
     })
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy]
 })
-export class AuthModule {}
+export class AuthModule { }

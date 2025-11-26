@@ -1,22 +1,25 @@
 import { Role } from "../../role/entities/role.entity";
 import { Persona } from "../../persona/entities/persona.entity";
-import {Column, Entity, JoinColumn, ManyToMany, OneToOne, PrimaryGeneratedColumn} from "typeorm";
+import { Column, Entity, JoinColumn, ManyToMany, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
-export class User{
+export class User {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column()
-    name:string;
+    @Column({ type: 'varchar', length: 50 })
+    name: string;
 
-    @Column()
-    password:string;
+    @Column({ type: 'varchar', length: 200 })
+    password: string;
 
-    @OneToOne (()=>Persona, persona=>persona.user,{cascade:true})
+    @Column({ type: 'varchar', length: 255, unique: true })
+    email: string;
+
+    @OneToOne(() => Persona, persona => persona.user, { cascade: true })
     @JoinColumn()
-    persona:Persona;
+    persona: Persona;
 
-    @ManyToMany(()=>Role)
-    Roles:Role
+    @ManyToMany(() => Role)
+    Roles: Role
 }

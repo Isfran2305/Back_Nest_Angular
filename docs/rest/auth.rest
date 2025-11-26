@@ -16,9 +16,9 @@ Content-Type: application/json
 {
     "name":"Gatowaton2",
     "email": "francoisaac27@gmail.com",
-    "password": "losgatitossonbonitos2"  
+    "password": "losgatitossonbonitos"  
 }
 
 ### users
 GET http://127.0.0.1:3000/users
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImdhdGl0b2FkbWluQGdtYWlsLmNvbSIsImlkIjoxLCJpYXQiOjE3NjQxMzgyNjYsImV4cCI6MTc2NDEzODI2Nn0.DJSblua2yncKSPLFf9VgKeUDolXvXWtnIXQSfqO2t1k
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZyYW5jb2lzYWFjMjdAZ21haWwuY29tIiwiaWQiOjEsImlhdCI6MTc2NDE2NzgxMCwiZXhwIjoxNzY0MTcxNDEwfQ.beABQHw-0-pxtvawHbgGEKAQXm8Fx5E16vxC8DG3xpc

@@ -1,11 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, Injectable } from '@nestjs/common';
 import { LoginAuthDto } from './dto/login-auth.dto';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from '../users/entities/user.entity';
 import { Repository } from 'typeorm';
 import { RegisterAuthDto } from './dto/register-auth.dto';
-import { hash } from 'bcrypt';
+import { hash, compare } from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -13,21 +13,33 @@ export class AuthService {
         private jwtService: JwtService,
         @InjectRepository(User)
         private userRepository: Repository<User>
-    ){}
+    ) { }
 
-    async funRegister(objUser: RegisterAuthDto){
-        const {password} = objUser;
+    async funRegister(objUser: RegisterAuthDto) {
+        const { password } = objUser;
         //console.log("antes: ", objUser)
         const plainToHash = await hash(password, 12);
         //console.log(plainToHash)
-        objUser = {...objUser, password: plainToHash};
+        objUser = { ...objUser, password: plainToHash };
         //console.log("Despues: ", objUser)
         return this.userRepository.save(objUser);
     }
 
-    login(credenciales: LoginAuthDto){
-        let payload = {email: "gatitoadmin@gmail.com", id: 1};
-        const token = this.jwtService.sign(payload);
-        return {token: token};
+    async login(credenciales: LoginAuthDto) {
+        const { email, password } = credenciales
+        const user = await this.userRepository.findOne({
+            where: {
+                email: email
+            }
+        })
+        if (!user) return new HttpException('usuario no encontrato', 404);
+        const verificarPass = await compare(password, user.password)
+
+        if (!verificarPass) throw new HttpException('Password invalida', 401)
+
+
+        let payload = { email: user.email, id: user.id };
+        const token = this.jwtService.sign(payload, { secret: 'MI_CODIGO_SECRETO' });
+        return { user: user, token: token };
     }
 }
